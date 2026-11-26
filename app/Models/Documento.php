@@ -10,4 +10,9 @@ class Documento extends Model
     const CREATED_AT = 'creado_en';
     const UPDATED_AT = null;
     protected $fillable = ['titulo', 'descripcion', 'archivo_url', 'estado'];
+
+    public function entregas()
+    {
+        return $this->hasMany(DocumentoEstudiante::class, 'id_documento', 'id_documento');
+    }
 }

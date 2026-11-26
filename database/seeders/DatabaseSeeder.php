@@ -10,6 +10,10 @@ class DatabaseSeeder extends Seeder
         $this->call([
             ResetPasswordsSeeder::class,
             InitialDataSeeder::class,
+            DocumentosCatalogoSeeder::class,
+            EstudiantesExtraSeeder::class,
+            UsuarioPruebaSeeder::class,
+            EfsrtModularSeeder::class,
         ]);
     }
 }

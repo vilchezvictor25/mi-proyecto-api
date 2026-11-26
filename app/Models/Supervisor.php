@@ -9,5 +9,10 @@ class Supervisor extends Model
     protected $primaryKey = 'id_supervisor';
     const CREATED_AT = 'creado_en';
     const UPDATED_AT = null;
-    protected $fillable = ['codigo_supervisor', 'nombres', 'apellidos', 'correo', 'telefono', 'dni', 'estado'];
+    protected $fillable = ['user_id', 'codigo_supervisor', 'nombres', 'apellidos', 'correo', 'telefono', 'dni', 'estado'];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
 }

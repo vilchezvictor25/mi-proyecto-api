@@ -3,7 +3,6 @@ namespace Database\Seeders;
 
 use App\Models\User;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\Hash;
 
 class ResetPasswordsSeeder extends Seeder
 {
@@ -17,7 +16,7 @@ class ResetPasswordsSeeder extends Seeder
         foreach ($users as $u) {
             User::updateOrCreate(
                 ['email' => $u['email']],
-                ['name' => $u['name'], 'password' => Hash::make('1234567'), 'roles' => $u['roles'], 'estado' => 'activo']
+                ['name' => $u['name'], 'password' => '1234567', 'roles' => $u['roles'], 'estado' => 'activo']
             );
         }
     }
