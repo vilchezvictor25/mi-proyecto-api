@@ -31,14 +31,12 @@ WORKDIR /app
 COPY --from=vendor /app/vendor ./vendor
 COPY . .
 
-RUN composer dump-autoload --optimize --no-scripts \
-    && php artisan optimize:clear \
-    && php artisan package:discover --ansi \
-    && mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
+RUN mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
+    && composer dump-autoload --optimize --no-scripts \
     && chown -R www-data:www-data storage bootstrap/cache
 
 # Render inyecta PORT en el contenedor
 ENV PORT=8000
 EXPOSE 8000
 
-CMD ["sh", "-c", "php artisan serve --host=0.0.0.0 --port=${PORT:-8000}"]
+CMD ["sh", "-c", "php artisan package:discover --ansi && php artisan config:clear && php artisan serve --host=0.0.0.0 --port=${PORT:-8000}"]
